@@ -19,8 +19,10 @@ jobs:
         kotlin-version: [ 2.2.20 ]
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -39,8 +41,8 @@ jobs:
         kotlin-version: [ 2.2.20 ]
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -50,7 +52,7 @@ jobs:
         run: ./gradlew assemble test --no-build-cache --no-daemon --stacktrace -Doverride_kotlin=${{ matrix.kotlin-version }}
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        uses: actions/upload-artifact@v4.4.3
         if: ${{ failure() }}
         with:
           name: test-results-${{ matrix.kotlin-version }}
@@ -61,8 +63,8 @@ jobs:
     timeout-minutes: 25
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -78,7 +80,7 @@ jobs:
         run: ./gradlew.bat assemble test --no-build-cache --no-daemon --stacktrace -Doverride_config-fullTestRun=false
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        uses: actions/upload-artifact@v4.4.3
         if: ${{ failure() }}
         with:
           name: test-results-windows
@@ -89,8 +91,8 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -109,8 +111,8 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -124,8 +126,8 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -140,7 +142,7 @@ jobs:
         run: ./gradlew lint
 
       - name: Upload Lint Results
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        uses: actions/upload-artifact@v4.4.3
         if: ${{ failure() }}
         with:
           name: lint-results
@@ -151,8 +153,8 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -176,8 +178,8 @@ jobs:
         agp-version: [ 7.3.1 ]
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -187,7 +189,7 @@ jobs:
         run: ./gradlew :gradle-plugin:assemble :gradle-plugin:test --no-build-cache --no-daemon --stacktrace -Doverride_kotlin=${{ matrix.kotlin-version }} -Doverride_agp=${{ matrix.agp-version }}
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        uses: actions/upload-artifact@v4.4.3
         if: ${{ failure() }}
         with:
           # Use the Kotlin version to prevent overrides.
@@ -207,8 +209,8 @@ jobs:
         kotlin-version: [ 2.2.20 ]
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -223,7 +225,7 @@ jobs:
         run: ./gradlew assembleDebug --no-build-cache --no-daemon --stacktrace -Doverride_kotlin=${{ matrix.kotlin-version }} -Doverride_config-generateDaggerFactoriesWithAnvil=false
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        uses: actions/upload-artifact@v4.4.3
         if: ${{ failure() }}
         with:
           # Use the Kotlin version to prevent overrides.
@@ -243,8 +245,8 @@ jobs:
           #- 24
           - 29
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -257,7 +259,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: AVD cache
-        uses: actions/cache/save@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4
+        uses: actions/cache/save@v4.2.0
         id: avd-cache
         with:
           path: |
@@ -267,7 +269,7 @@ jobs:
 
       - name: create AVD and generate snapshot for caching
         if: steps.avd-cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@62dbb605bba737720e10b196cb4220d374026a6d # v2
+        uses: reactivecircus/android-emulator-runner@v2.33.0
         with:
           api-level: ${{ matrix.api-level }}
           arch: x86_64
@@ -280,7 +282,7 @@ jobs:
           script: echo "Generated AVD snapshot for caching."
 
       - name: Instrumentation Tests
-        uses: reactivecircus/android-emulator-runner@62dbb605bba737720e10b196cb4220d374026a6d # v2
+        uses: reactivecircus/android-emulator-runner@v2.33.0
         with:
           api-level: ${{ matrix.api-level }}
           arch: x86_64
@@ -294,7 +296,7 @@ jobs:
           script: ./gradlew connectedCheck --no-build-cache --no-daemon --stacktrace
 
       - name: Upload results
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        uses: actions/upload-artifact@v4.4.3
         with:
           name: instrumentation-test-results
           path: ./**/build/reports/androidTests/connected/**
@@ -305,8 +307,8 @@ jobs:
     timeout-minutes: 25
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -317,7 +319,7 @@ jobs:
         run: ./gradlew test allTests --stacktrace
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        uses: actions/upload-artifact@v4.4.3
         if: ${{ failure() }}
         with:
           name: test-results-gradle-integration
@@ -329,8 +331,8 @@ jobs:
     timeout-minutes: 25
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -340,7 +342,7 @@ jobs:
         run: ./gradlew gradleTest --stacktrace
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        uses: actions/upload-artifact@v4.4.3
         if: ${{ failure() }}
         with:
           name: test-results-gradle-integration
@@ -351,16 +353,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: gradle/actions/wrapper-validation@0bdd871935719febd78681f197cd39af5b6e16a6 # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: gradle/actions/wrapper-validation@v4.2.2
 
   build-benchmark-project:
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-      - uses: actions/setup-java@8df1039502a15bceb9433410b1a100fbe190c53b # v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'
           java-version: '17'
