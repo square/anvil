@@ -20,8 +20,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4.2.2
-      - name: Verify actions.lock
-        uses: github/gh-actions-lock@verify/v0.5.1
       - uses: actions/setup-java@v4.5.0
         with:
           distribution: 'zulu'

@@ -8,7 +8,6 @@ workflows:
         - 'actions/checkout@v4.2.2'
         - 'actions/setup-java@v4.5.0'
         - 'actions/upload-artifact@v4.4.3'
-        - 'github/gh-actions-lock@verify/v0.5.1'
         - 'gradle/actions@v4.2.2'
         - 're-actors/alls-green@release/v1'
         - 'reactivecircus/android-emulator-runner@v2.33.0'
@@ -22,6 +21,9 @@ workflows:
         - 'ffurrer2/extract-release-notes@v2.2.0'
         - 'gradle/actions@v4.2.2'
         - 'softprops/action-gh-release@v2.0.9'
+    '.github/workflows/verify-actions-lock.yml':
+        - 'actions/checkout@v4.2.2'
+        - 'github/gh-actions-lock@verify/v0.5.1'
 dependencies:
     'actions/cache@v4.2.0':
         ref: 'v4.2.0'
