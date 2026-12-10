@@ -9,7 +9,7 @@ workflows:
         - 'actions/setup-java@v4.5.0'
         - 'actions/upload-artifact@v4.4.3'
         - 'gradle/actions@v4.2.2'
-        - 're-actors/alls-green@release/v1'
+        - 're-actors/alls-green@v1.3.0'
         - 'reactivecircus/android-emulator-runner@v2.33.0'
     '.github/workflows/publish-snapshot.yml':
         - 'actions/checkout@v4.2.2'
@@ -60,8 +60,8 @@ dependencies:
         commit: 'sha1-0bdd871935719febd78681f197cd39af5b6e16a6'
         owner_id: 124156
         repo_id: 743626948
-    're-actors/alls-green@release/v1':
-        ref: 'release/v1'
+    're-actors/alls-green@v1.3.0':
+        ref: 'v1.3.0'
         commit: 'sha1-b5b5b37504aa4183270bd3d855c52a67f212be35'
         owner_id: 46427759
         repo_id: 434447646

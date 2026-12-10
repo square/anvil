@@ -393,7 +393,7 @@ jobs:
 
     steps:
       - name: require that all other jobs have passed
-        uses: re-actors/alls-green@release/v1
+        uses: re-actors/alls-green@v1.3.0
         with:
           allowed-skips: publish-snapshot
           jobs: ${{ toJSON(needs) }}
